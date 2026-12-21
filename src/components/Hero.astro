@@ -1,0 +1,201 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import stage from '../../images/0557.jpeg';
+import code from '../../images/OMG_4198.jpg';
+import demo from '../../images/OMG_3125.jpg';
+import spotlight from '../../images/OMG_0620.jpg';
+import spring from '../assets/spring-io.svg?url';
+import devoxx from '../assets/devoxx.png';
+import foojay from '../assets/foojay.png';
+import { profiles, talks } from '../profile';
+
+const photos = [
+  { image: stage, alt: 'Mikhail presenting to a room of developers' },
+  { image: code, alt: 'Mikhail explaining Java code on stage' },
+  { image: demo, alt: 'Mikhail giving a live coding demo' },
+  { image: spotlight, alt: 'Mikhail speaking under a spotlight beside the lectern' },
+];
+---
+<header class="hero" id="top">
+  <div class="photos" aria-label="Conference photos" role="group" aria-roledescription="carousel">
+    {photos.map(({image, alt}, i) => (
+      <Image src={image} alt={alt} widths={[800, 1280, 1720, 2200, 2800]} sizes="(max-width: 700px) 140vw, 110vw" format="webp" quality={84}
+        loading="eager" fetchpriority={i === 0 ? 'high' : 'low'}
+        aria-hidden={i !== 0} class:list={['photo', 'photo-' + i]} />
+    ))}
+  </div>
+  <div class="wrap masthead">
+    <a class="brand" href="#top" aria-label="mipo256 home"><span aria-hidden="true">&gt;_</span>mipo256</a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#talks">Talks</a>
+      <a href="#open-source">Open source</a>
+      <a href="#writing">Writing</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="button outline contact" href="#contact">Get in touch <Icon name="external" size={17}/></a>
+    <button id="toggle-nav" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+      <Icon name="menu" size={26}/><Icon name="close" size={26}/>
+    </button>
+  </div>
+  <div class="wrap hero-main">
+    <div class="intro">
+      <p class="label">Software engineer &amp; speaker</p>
+      <h1>Mikhail<br/>Polivakha<span>.</span></h1>
+      <p class="lead">Spring Data contributor and founder of Axelix&nbsp;Labs.<br class="desktop"/> I build tools for Java and Spring&nbsp;Boot developers.</p>
+      <div class="actions">
+        <a class="button accent" data-video="0" href={'https://www.youtube.com/watch?v=' + talks[0].id}><Icon name="play" size={19}/> Watch a talk</a>
+        <a class="button outline" href={profiles.GitHub}>GitHub <Icon name="external" size={18}/></a>
+      </div>
+    </div>
+    <div class="gallery-controls" role="group" aria-label="Browse conference photos">
+      <span class="counter" aria-hidden="true"><span id="current">01</span><span class="track"></span>0{photos.length}</span>
+      <span class="sr-only" aria-live="polite" id="photo-status">{photos[0].alt}</span>
+      <button aria-label="Previous photo"><Icon name="left"/></button>
+      <button aria-label="Next photo"><Icon name="right"/></button>
+    </div>
+  </div>
+</header>
+<aside aria-label="Conferences and publications" class="credits">
+  <div class="wrap">
+    <span class="mono">Speaking &amp; writing</span>
+    <a href={talks[0].source}><img src={spring} alt="Spring I/O" width="300" height="72"/></a>
+    <a href={talks[1].source}><Image src={devoxx} alt="Devoxx" width={460}/></a>
+    <a href="https://www.baeldung.com/author/polivakhamikhail" class="baeldung">Baeldung</a>
+    <a href="https://foojay.io/today/author/mikhail-polivakha/"><Image src={foojay} alt="Foojay.io" width={390}/></a>
+  </div>
+</aside>
+<script>
+  const photos = document.querySelectorAll<HTMLImageElement>('.photo');
+  const progress = document.querySelector<HTMLElement>('.track')!;
+  const counter = document.querySelector('#current')!;
+  const status = document.querySelector('#photo-status')!;
+  let current = 0;
+  document.querySelectorAll('.gallery-controls button').forEach((button, index) => {
+    button.addEventListener('click', () => {
+      photos[current].ariaHidden = 'true';
+      current = (current + (index ? 1 : -1) + photos.length) % photos.length;
+      photos[current].ariaHidden = 'false';
+      counter.textContent = String(current + 1).padStart(2, '0');
+      progress.style.setProperty('--progress', (current+1) / photos.length * 100 + '%');
+      status.textContent = photos[current].alt;
+    });
+  });
+  const menu = document.getElementById('toggle-nav')!;
+  const header = document.querySelector('header')!;
+  function toggle(open: boolean) {
+    menu.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('expanded', open);
+  }
+  const nav = document.getElementById('navigation')!;
+  menu.addEventListener('click', () => {
+    const opening = !header.classList.contains('expanded');
+    toggle(opening);
+    if (opening) nav.querySelector('a')!.focus({ preventScroll: true });
+  });
+  document.addEventListener('focusin', (event) => {
+    const target = event.target as Node;
+    if (target !== menu && !nav.contains(target)) toggle(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target as Node)) toggle(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header.classList.contains('expanded')) {
+      toggle(false);
+      menu.focus();
+    }
+  });
+</script>
+<style>
+  .hero { position: relative; isolation: isolate; background: #090909; display: flex; flex-direction: column; min-height: clamp(680px, 82svh, 960px) }
+  .photos, .photo, .photos::after { position: absolute; inset: 0; width: 100%; height: 100% }
+  .photos { overflow: hidden; z-index: -1 }
+  .photo { object-fit: cover; object-position: 50% 40%; transition: opacity .65s ease }
+  .photo[aria-hidden=true] { opacity: 0 }
+  .photo-0 { width: 109%; max-width: none; left: -6%; object-position: center 33% }
+  .photo-1 { left: 34%; width: 100%; object-position: 40% 42%; mask-image: linear-gradient(90deg, transparent, black 26%) }
+  .photo-3 { object-position: 72% 70%; transform: scale(1.18); transform-origin: 72% 63% }
+  .photos::after {
+    content: '';
+    background:
+      linear-gradient(90deg, #090a0bf7, #090a0be8 23%, #090a0bbf 39%, #090a0b57 55%, #090a0b00 73%),
+      linear-gradient(180deg, #040404c9 0%, #04040424 24%, transparent 58%, #060607a1 100%);
+  }
+  .masthead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-top: 30px; z-index: 2 }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -.055em; width: fit-content }
+  .brand span { color: var(--accent); font: bold 29px/1 var(--mono); letter-spacing: -.16em; margin: -4px 4px 0 -2px }
+  nav { display: flex; gap: clamp(25px, 3vw, 52px); align-items: center; font-weight: 480; font-size: 15px; letter-spacing: -.015em }
+  nav a { padding-block: 10px }
+  nav a:hover { color: var(--accent) }
+  .contact { justify-self: end; font-size: 15px; min-height: 45px; padding: 0 20px; border-color: #ffffff7d }
+  #toggle-nav { display: none }
+  .hero-main { position: relative; flex: 1; display: flex; align-items: center; padding-block: clamp(66px, 6vw, 120px) clamp(74px, 7vw, 130px) }
+  h1 { margin: 23px 0 25px -.052em; font-size: clamp(78px, 8.55vw, 138px); line-height: .96; letter-spacing: -.057em; font-weight: 625 }
+  h1 span { display: inline-block; overflow: hidden; background: var(--accent); color: transparent; width: .115em; height: .115em; border-radius: 50%; margin-left: .078em }
+  .lead { font-size: clamp(18px, 1.46vw, 23px); color: #dedddd; line-height: 1.52; letter-spacing: -.022em; text-shadow: 0 1px 10px #0006 }
+  .actions { margin-top: 34px }
+  .gallery-controls { position: absolute; right: 0; bottom: 42px; display: flex; gap: 10px; align-items: center }
+  .gallery-controls button { border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #ffffff72; background-color: #1010114d; backdrop-filter: blur(7px) }
+  .counter { display: flex; gap: 13px; align-items: center; color: #ffffffb8; font: 500 13px/1 var(--mono); margin-right: 14px }
+  #current { color: white }
+  .track { height: 2px; width: 72px; background: #ffffff54 }
+  .track::before { content: ''; display: block; height: 100%; background: var(--accent); width: var(--progress,25%); transition: width .45s }
+  .credits { background: #151516; border-block: 1px solid var(--line) }
+  .credits .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: clamp(28px,2.7vw,42px) }
+  .credits span { font-size: 12px; color: #aaa9ad }
+  .credits a { filter: grayscale(1); opacity: .76 }
+  .credits a:hover { opacity: 1; filter: none }
+  .credits img { width: clamp(110px, 10.4vw, 158px) }
+  .credits a:nth-child(3) img { width: clamp(131px, 12.35vw, 191px) }
+  .credits a:last-child img { width: clamp(107px, 9.65vw, 146px) }
+  .baeldung { font-size: clamp(26px, 2.45vw, 37px); font-weight: 730; letter-spacing: -.052em; line-height: 1 }
+  @media (max-width: 960px) {
+    .hero { min-height: 670px }
+    .photo-0 { object-position: 43% 35% }
+    .hero-main { padding-top: 80px; padding-bottom: 110px }
+    .lead { max-width: 405px }
+    .desktop { display: none }
+    .credits span { display: none }
+    nav { gap: 20px; font-size: 14px }
+    .brand { font-size: 22px }
+    .contact { font-size: 14px; padding: 0 15px }
+  }
+  @media (max-width: 800px) {
+    .masthead { display: flex; justify-content: space-between; padding-top: 19px }
+    .contact { margin-left: auto; margin-right: 12px; min-height: 39px; font-size: 13px }
+    #toggle-nav { display: flex; justify-content: center; align-items: center; width: 40px; height: 42px; margin-right: -6px }
+    #toggle-nav :global(svg:last-child), .expanded #toggle-nav :global(svg:first-child),nav { display: none }
+    .expanded #toggle-nav :global(svg:last-child) { display: block }
+    .expanded nav { display: grid; position: absolute; inset: 0 0 auto; padding: 82px 6% 26px; background: #101011; z-index: -1; gap: 2px; border-bottom: 1px solid var(--line) }
+    nav a { font-size: 20px; border-top: 1px solid var(--line); padding-block: 14px }
+    .brand { font-size: 21px; gap: 6px }
+    .brand span { font-size: 23px }
+  }
+  @media (max-width: 700px) {
+    .hero { min-height: auto }
+    .hero-main { align-items: flex-end; padding: clamp(270px,63vw,380px) 0 44px }
+    .photos { height: max(460px,100vw); max-height: 640px }
+    .photos::after { background: linear-gradient(180deg,#040405ad,transparent 28%,transparent 42%,#09090973 58%,#090909ed 80%,#090909),linear-gradient(90deg,#09090978,transparent 70%) }
+    .photo-0 { width: 126%; left: -13%; object-position: 80% 50% }
+    .photo-1 { left: 0; object-position: 10% center; mask-image: none }
+    .photo-2 { object-position: 81% center }
+    .photo-3 { object-position: 76% center; transform: scale(1.35); transform-origin: 70% 72% }
+    h1 { font-size: clamp(55px, 16vw, 88px); margin-block: 15px 19px }
+    .lead { font-size: 17px; max-width: 440px; line-height: 1.48 }
+    .actions { margin-top: 25px }
+    .gallery-controls { top: clamp(191px,48vw,306px); left: 0; right: auto; bottom: auto; gap: 8px }
+    .gallery-controls button { width: 36px; height: 36px }
+    .gallery-controls :global(svg) { width: 17px }
+    .counter { display: none }
+    .credits .wrap { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; gap: 27px 14px; padding: 29px 0 }
+    .credits img { width: 108px }
+    .credits a:nth-child(3) img { width: 132px }
+    .credits a:last-child img { width: 105px }
+  }
+  @media (max-width: 370px) {
+    .contact { margin-right: 7px; padding-inline: 11px }
+    .brand { font-size: 18px }
+    .brand span { font-size: 19px }
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import spring from '../assets/spring-io.svg?url';
+import devoxx from '../assets/devoxx.png';
+import Icon from './Icon.astro';
+import { talks } from '../profile';
+---
+<section class="wrap block" id="talks" aria-labelledby="speaking-heading">
+  <h2 id="speaking-heading">Selected talks<span>.</span></h2>
+  <div class="recordings">
+    {talks.map((talk, i) => (
+      <a class="recording" href={'https://www.youtube.com/watch?v=' + talk.id} data-video={i} data-source={talk.source}>
+        <div class:list={['cover','cover-' + i]}>
+          <svg class="wave" viewBox="0 0 400 225" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
+            {Array.from({length: 44}, (_,n) => <path d={[
+              'M-10 ' + (98 + n*4) + ' Q140 ' + (400-4*n) + ' 245 ' + (182+n) + ' T430 ' + (22+n*5),
+              'M-10 ' + (190+n*2) + ' C110 ' + (235-n*5) + ' 285 ' + (20+n*7) + ' 410 ' + (90+n*4),
+              'M-10 ' + (190+n*2) + ' C160 ' + (150-n*4) + ' 215 ' + (420-n*5) + ' 420 ' + (26+n*3),
+            ][i]} />)}
+          </svg>
+          {i === 0 && <img src={spring} alt="" width="300" height="72" />}
+          {i === 1 && <Image src={devoxx} alt="" width={500} />}
+          {i === 2 && <strong>Virtual<span>JUG</span></strong>}
+          <span class="play"><Icon name="play" size={18}/></span>
+          <span class="duration">{talk.duration}</span>
+        </div>
+        <div class="meta">{talk.event} <span>/</span> {talk.place}</div>
+        <h3>{talk.title}</h3>
+        <p>{talk.description}</p>
+      </a>
+    ))}
+  </div>
+  <details>
+    <summary>More appearances<Icon name="plus"/></summary>
+    <div class="appearances">
+      <a class="row" href="https://www.youtube.com/watch?v=yv7xywZVd8I"><span>Axelix and Spring Boot quality in the AI era</span><small>CyberJAR · Interview</small><Icon name="external"/></a>
+      <a class="row" href="https://www.meetup.com/amsterdam-java-user-group/events/316510908/"><span>Your Spring Boot Production is Bleeding. Let's Fix That.</span><small>Amsterdam JUG · Program</small><Icon name="external"/></a>
+    </div>
+  </details>
+</section>
+<dialog aria-labelledby="video-title">
+  <div class="video-head">
+    <h3 id="video-title"></h3>
+    <button aria-label="Close video" autofocus><Icon name="close"/></button>
+  </div>
+  <div class="player"></div>
+  <div class="video-links">
+    <a class="text-link">Event page <Icon name="external" size={16}/></a>
+    <a class="text-link">Watch on YouTube <Icon name="external" size={16}/></a>
+  </div>
+</dialog>
+<script>
+  const modal = document.querySelector('dialog')!;
+  const player = modal.querySelector('.player')!;
+  const [eventLink, youtubeLink] = modal.querySelectorAll('a');
+  document.querySelectorAll<HTMLAnchorElement>('[data-video]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+      event.preventDefault();
+      const talk = document.querySelector<HTMLAnchorElement>('.recording[data-video="' + link.dataset.video + '"]')!;
+      const video = new URL(talk.href).searchParams.get('v');
+      const title = talk.querySelector('h3')!.innerText;
+      modal.querySelector('h3')!.textContent = title;
+      eventLink.href = talk.dataset.source!;
+      youtubeLink.href = talk.href;
+      const frame = document.createElement('iframe');
+      frame.title = title;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + video + '?autoplay=1&rel=0';
+      player.replaceChildren(frame);
+      modal.showModal();
+    });
+  });
+  modal.querySelector('button')!.addEventListener('click', () => modal.close());
+  modal.addEventListener('close', () => player.replaceChildren());
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) modal.close();
+  });
+</script>
+<style>
+  .recordings { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,2.4vw,36px); margin-block: 42px }
+  .cover { aspect-ratio: 16/9; overflow: hidden; position: relative; border-radius: 12px; box-shadow: inset 0 0 0 1px #ffffff18 }
+  .cover-0 { color: #b7fa70; background: linear-gradient(125deg,#142719,#375a24) }
+  .cover-1 { color: #ff9a61; background: linear-gradient(125deg,#2c1814,#7c3519) }
+  .cover-2 { color: #70ebff; background: linear-gradient(125deg,#112228,#135060) }
+  .wave { position: absolute; width: 100%; inset: 0; opacity: .66; transition: transform .6s }
+  .recording:hover .wave { transform: scale(1.15) }
+  .cover img, .cover strong { position: absolute; top: 16%; left: 8%; width: 47% }
+  .cover-1 img { top: 19%; width: 52% }
+  .cover strong { width: auto; font-size: clamp(26px,2.8vw,42px); letter-spacing: -.06em; line-height: 1; color: white }
+  .cover strong span { color: #46efe9 }
+  .play { position: absolute; inset: auto auto 11% 7%; display: grid; place-items: center; border-radius: 50%; width: 43px; height: 43px; background: #fff; color: #111; transition: transform .3s }
+  .recording:hover .play { transform: scale(1.12) }
+  .duration { background: #000a; font: 500 12px var(--mono); color: white; position: absolute; right: 6%; bottom: 11%; padding: 3px 7px; border-radius: 4px }
+  .meta { font: 500 13px var(--mono); color: #d3d3d3; margin-top: 21px }
+  .meta span { color: var(--accent); margin: 0 4px }
+  h3 { margin: 10px 0 12px; transition: color .2s }
+  .recording:hover h3 { color: var(--accent) }
+  .recording p { color: var(--muted); line-height: 1.6 }
+  details { border-block: 1px solid var(--line) }
+  summary { display: flex; padding: 21px 0; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 540 }
+  summary::-webkit-details-marker { display:none }
+  summary:hover { color: var(--accent) }
+  details[open] summary :global(svg) { transform: rotate(45deg) }
+  @media (prefers-reduced-motion: no-preference) {
+    summary :global(svg) { transition: transform .3s ease }
+    details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .3s ease, opacity .25s ease, content-visibility .3s allow-discrete;
+    }
+    details[open]::details-content { grid-template-rows: 1fr; opacity: 1 }
+    .appearances { min-height: 0; overflow: clip }
+    .appearances a:focus-visible { outline-offset: -3px }
+  }
+  dialog { width: min(94vw, 1050px, 135vh); border: 1px solid var(--line); padding: 0; color: var(--text); background: #161616; border-radius: 15px }
+  dialog::backdrop { background: #000c; backdrop-filter: blur(8px) }
+  :global(html:has(dialog[open])) { overflow: hidden }
+  .video-head, .video-links { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; gap: 12px }
+  .video-head button { padding: 10px; border-radius: 50%; border: 1px solid var(--line) }
+  .video-head button:hover { color: var(--accent) }
+  .video-head h3 { margin: 0; font-size: 19px }
+  .player { aspect-ratio: 16/9; background: black }
+  .player :global(iframe) { display: block; width: 100%; height: 100%; border: none }
+  @media(max-width: 900px) {
+    .meta { font-size: 11px }
+    .play { width: 35px; height: 35px }
+    .recording p { font-size: 15px }
+  }
+  @media(max-width: 760px) {
+    .recordings { grid-template-columns: 1fr; gap: 36px; margin-block: 29px }
+    .cover strong { font-size: 8.5vw }
+    .meta { margin-top: 16px; font-size: 12px }
+    .video-links .text-link { font-size: 13px; gap: 4px }
+    .video-links, .video-head { padding: 14px }
+    .video-head h3 { font-size: 16px }
+  }
+</style>

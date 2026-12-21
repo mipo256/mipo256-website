@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { profiles } from '../profile';
+import axelix from '../../images/og-image.png';
+---
+<section id="open-source" aria-labelledby="projects-heading">
+  <div class="wrap block">
+    <h2 id="projects-heading">Open source<span>.</span></h2>
+    <article>
+      <div>
+        <div class="label">Contributor</div>
+        <h3>Spring ecosystem</h3>
+        <p>I've been contributing to Spring since 2021. Most of my work is in Spring Data, across JDBC, R2DBC, Cassandra, and Commons.</p>
+        <p>I've also contributed to Spring for Apache Kafka, Spring Integration, Spring Boot, and Spring Framework.</p>
+        <div class="actions">
+          <a class="text-link" href={profiles.GitHub}>View my GitHub profile <Icon name="external" size={16}/></a>
+        </div>
+      </div>
+      <figure>
+        <figcaption>Order.java</figcaption>
+        <pre><code><span>@Table</span>(<em>"orders"</em>)
+<b>class</b> Order {'{'}
+    <span>@Id</span>
+    <span>@Sequence</span>(<em>"order_seq"</em>)
+    <b>private</b> Long id;
+{'}'}</code></pre>
+      </figure>
+    </article>
+    <article>
+      <div>
+        <div class="label">Founder &amp; CEO</div>
+        <h3>Axelix Labs</h3>
+        <p>I created Axelix, an open-source tool that helps developers understand how their Spring Boot applications behave in production.</p>
+        <p>As project lead, I set the technical direction, oversee development, and work with the team to decide what we build next.</p>
+        <div class="actions">
+          <a class="text-link" href="https://axelix.io/">Explore Axelix <Icon name="external" size={16}/></a>
+          <a class="text-link" href="https://github.com/axelixlabs/axelix">GitHub <Icon name="external" size={16}/></a>
+        </div>
+      </div>
+      <Image src={axelix} loading="eager" fetchpriority="low" widths={[440,750,1200]} sizes="(max-width:760px) 90vw, 40vw" alt="Axelix" class="axelix" />
+    </article>
+  </div>
+</section>
+<style>
+  section { background: #f4f3ef; color: #141414; --line: #1515152b; color-scheme: light }
+  article { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; padding-top: 55px }
+  article + article { border-top: 1px solid var(--line); margin-top: 55px }
+  .label { font-size: 12px; color: #525254 }
+  .label::before { width: 22px; background: #f65b20 }
+  h3 { font-size: clamp(32px,3vw,48px); margin: 12px 0 17px; letter-spacing: -.05em }
+  p { color: #474749; font-size: clamp(16px,1.3vw,19px); line-height: 1.6; letter-spacing: -.015em }
+  p + p { margin-top: 14px }
+  .actions { margin-top: 26px; gap: 14px 26px }
+  .text-link:hover { color: #b13d0e }
+  figure, .axelix { border-radius: 12px; overflow: hidden; width: 100% }
+  figure { color: #f4f4f2; background: #19191b; font-family: var(--mono) }
+  figcaption { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #fff2; padding: 16px 7%; color: #bebec0; font-size: 13px }
+  figcaption::before { content:''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent) }
+  pre { margin: 0; padding: 6% 7%; font-size: clamp(14px,1.24vw,19px); line-height: 1.8 }
+  code { font-family: var(--mono) }
+  pre span { color: #ff955d }
+  pre b { color: #9dcaff; font-weight: inherit }
+  pre em { color: #bbdb8d; font-style: normal }
+  @media(max-width: 760px) {
+    article { grid-template-columns: 1fr; padding-top: 36px; gap: 30px }
+    article + article { margin-top: 36px }
+    .label { font-size: 11px }
+    pre { font-size: clamp(12px,3.55vw,18px) }
+  }
+</style>
