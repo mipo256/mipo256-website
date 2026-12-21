@@ -28,7 +28,12 @@ jobs:
       - name: Check plugin files
         run: |
           php -l build/wpcom/mipo256-portfolio.php
+          php -l build/wpcom/retire-legacy.php
           test -s build/wpcom/index.html
+          test -s build/wpcom/404.html
+          for section in about talks open-source writing; do
+            test -s "build/wpcom/$section/index.html"
+          done
           test -d build/wpcom/_astro
       - name: Upload the artifact
         uses: actions/upload-artifact@v7

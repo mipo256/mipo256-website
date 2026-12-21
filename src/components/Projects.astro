@@ -3,10 +3,11 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { profiles } from '../profile';
 import axelix from '../../images/og-image.png';
+const Heading = Astro.params.section ? 'h1' : 'h2';
 ---
 <section id="open-source" aria-labelledby="projects-heading">
   <div class="wrap block">
-    <h2 id="projects-heading">Open source<span>.</span></h2>
+    <Heading id="projects-heading">Open source<span>.</span></Heading>
     <article>
       <div>
         <div class="label">Contributor</div>

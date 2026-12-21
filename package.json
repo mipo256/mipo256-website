@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:wpcom": "astro build --base /wp-content/plugins/mipo256-portfolio/ --outDir build/wpcom && cp wordpress/mipo256-portfolio.php build/wpcom/",
+    "build:wpcom": "astro build --base /wp-content/plugins/mipo256-portfolio/ --outDir build/wpcom && cp wordpress/*.php build/wpcom/",
     "preview": "astro preview",
     "check": "astro check"
   },

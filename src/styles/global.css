@@ -59,8 +59,8 @@ img { max-width: 100%; height: auto }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important }
 }
 .block { padding-block: clamp(76px,7vw,114px) }
-h2 { font-size: clamp(52px,5.1vw,80px); letter-spacing: -.063em; font-weight: 580; line-height: 1.06 }
-h2 span { color: var(--accent) }
+main h1, h2 { font-size: clamp(52px,5.1vw,80px); letter-spacing: -.063em; font-weight: 580; line-height: 1.06 }
+main h1 span, h2 span { color: var(--accent) }
 h3 { font-size: clamp(23px,1.95vw,30px); letter-spacing: -.038em; font-weight: 565; line-height: 1.18 }
 .text-link { display: inline-flex; gap: 8px; align-items: center; font-size: 16px; font-weight: 560; letter-spacing: -.02em }
 .text-link:hover, .row:hover { color: var(--accent) }
@@ -68,7 +68,7 @@ h3 { font-size: clamp(23px,1.95vw,30px); letter-spacing: -.038em; font-weight: 5
 .row span { font-size: clamp(19px,1.6vw,24px); font-weight: 480; letter-spacing: -.03em; overflow-wrap: anywhere; line-height: 1.32 }
 .row small { color: var(--muted); font-family: var(--mono); font-size: 13px }
 @media (max-width: 760px) {
-  h2 { font-size: clamp(40px,10.5vw,56px) }
+  main h1, h2 { font-size: clamp(40px,10.5vw,56px) }
   .block { padding-block: 55px }
   .row { grid-template-columns: 1fr auto; gap: 9px 14px; padding-block: 21px }
   .row svg { grid-area: 1/2/3/3 }

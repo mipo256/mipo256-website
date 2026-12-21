@@ -1,17 +1,21 @@
 ---
 import '../styles/global.css';
 import Hero from '../components/Hero.astro';
-import Talks from '../components/Talks.astro';
-import Projects from '../components/Projects.astro';
-import Writing from '../components/Writing.astro';
-import About from '../components/About.astro';
+import Footer from '../components/Footer.astro';
 import { getImage } from 'astro:assets';
 import stage from '../../images/0557.jpeg';
 import { bio, profiles } from '../profile';
 
 const preview = await getImage({src: stage, width: 1200, height: 630, format: "jpg", fit: "cover"});
 const shareImage = Astro.site ? new URL(preview.src, Astro.site).href : preview.src;
-const title = 'Mikhail Polivakha — Java & Spring Boot Speaker';
+interface Props {
+  page?: string;
+  missing?: boolean;
+}
+
+const { page, missing } = Astro.props;
+const canonical = Astro.site && !missing ? new URL('/' + (Astro.params.section ?? ''), Astro.site) : undefined;
+const title = page ? `${page} — Mikhail Polivakha` : 'Mikhail Polivakha — Java & Spring Boot Speaker';
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -31,6 +35,12 @@ const person = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL + 'favicon.svg'} />
     <title>{title}</title>
+    <script is:inline>
+      // Old bookmarks carry a fragment that the server never receives.
+      if (location.pathname === '/' && location.hash.slice(1) === 'about') {
+        location.replace('/about' + location.search);
+      }
+    </script>
     <meta name="description" content={bio} />
     <meta name="theme-color" content="#101011" />
     <meta property="og:type" content="profile" />
@@ -39,17 +49,17 @@ const person = {
     <meta property="og:image" content={shareImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@mpolivaha" />
-    {Astro.site && <link rel="canonical" href={Astro.site} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {missing && <meta name="robots" content="noindex" />}
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
-    <a class="skip sr-only" href="#talks">Skip to talks</a>
-    <Hero />
-    <main>
-      <Talks />
-      <Projects />
-      <Writing />
+    <a class="skip sr-only" href="#main">Skip to content</a>
+    <Hero compact={!!page} />
+    <main id="main">
+      <slot />
     </main>
-    <About />
+    <Footer />
   </body>
 </html>

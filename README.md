@@ -11,16 +11,18 @@ Open [localhost:4321](http://localhost:4321). Run `npm run check` for type check
 
 ## WordPress.com deployment
 
-[Publish Website](.github/workflows/wpcom.yml) builds a small [WordPress plugin](wordpress/mipo256-portfolio.php) around the Astro site. The plugin serves the portfolio at the homepage. Other URLs keep using the active theme. The homepage is maintained here in GitHub and skips the theme's header and footer, including plugins that rely on those hooks.
+[Publish Website](.github/workflows/wpcom.yml) builds a small [WordPress plugin](wordpress/mipo256-portfolio.php) around the Astro site. The plugin serves the full homepage and dedicated pages at `/about`, `/talks`, `/open-source` and `/writing`. Old links to `/conferences` and `/articles` redirect to their replacements. Unmatched public pages and old feeds return the portfolio’s 404 page. WordPress still handles admin and login.
+
+On mpolivaha.com, [the one-time migration](wordpress/retire-legacy.php) changes the three original pages and two posts to **Private**. It checks both the ID and slug of each published record and records completion in `mipo256_legacy_retired`. Deactivating the plugin restores theme routing. The old records remain private until an editor republishes them.
 
 1. In GitHub, set the Actions **repository variable** `SITE_URL` to your public origin, including `https://`, for canonical and social preview links. Leave off the plugin path.
 2. Push the workflow and plugin to `master`. In the [WordPress.com Hosting Dashboard](https://wordpress.com/sites), select the target site, open **Deployments**, and authorize the WordPress.com GitHub app for `mipo256/mipo256-website` if needed.
 3. Configure the repository with branch `master`, destination **`/wp-content/plugins/mipo256-portfolio`**, and **Advanced** mode. Select the existing `.github/workflows/wpcom.yml`. The destination must match the asset path in `build:wpcom`.
-4. Start with **Manual** deployment and trigger the first deployment from WordPress.com. After it succeeds, activate **Mikhail Polivakha Portfolio** under **Plugins → Installed Plugins**. Deactivate it to restore the previous homepage.
+4. Start with **Manual** deployment and trigger the first deployment from WordPress.com. After it succeeds, activate **Mikhail Polivakha Portfolio** under **Plugins → Installed Plugins**.
 
 With **Automatic** deployments enabled, a push to `master` starts the workflow. WordPress.com takes the artifact named `wpcom` and copies its contents to the configured destination. GitHub's **Run workflow** button can test the build, but does not publish to WordPress.com.
 
-Run `npm run build:wpcom` locally to inspect `build/wpcom/`. The PHP file, HTML, favicon and compiled assets go at the artifact root. Keep the generated folder out of Git.
+Run `npm run build:wpcom` locally to inspect `build/wpcom/`. The artifact contains the plugin PHP files, HTML pages, favicon and compiled assets. Keep the generated folder out of Git.
 
 See the [WordPress.com deployment guide](https://wordpress.com/support/github-deployments/) and [workflow recipes](https://wordpress.com/support/github-deployments/workflow-recipes/).
 

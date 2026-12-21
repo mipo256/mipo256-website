@@ -7,9 +7,10 @@ const articles = [
   ["Mastering Reactive Programming with Spring Data R2DBC", "BellSoft", "https://bell-sw.com/blog/mastering-reactive-programming-with-spring-data-r2dbc/"],
   ["Spring Boot’s Hidden Secret for Configuration: EnvironmentPostProcessor", "Foojay", "https://foojay.io/today/environment-post-processor/"],
 ];
+const Heading = Astro.params.section ? 'h1' : 'h2';
 ---
 <section id="writing" class="wrap block" aria-labelledby="writing-heading">
-  <h2 id="writing-heading">Writing<span>.</span></h2>
+  <Heading id="writing-heading">Writing<span>.</span></Heading>
   <div>
     {articles.map(([title, publisher, url]) => (
       <a class="row" href={url}>
@@ -24,5 +25,5 @@ const articles = [
   section { display: grid; grid-template-columns: 29% 1fr; gap: 5%; border-bottom: 1px solid var(--line) }
   .row:first-child { border-top: 0; padding-top: 10px }
   .row:last-child { padding-bottom: 0 }
-  @media(max-width: 900px) { section { display: block } h2 { margin-bottom: 22px } }
+  @media(max-width: 900px) { section { display: block } :is(h1, h2) { margin-bottom: 22px } }
 </style>

@@ -8,8 +8,13 @@ import spotlight from '../../images/OMG_0620.jpg';
 import spring from '../assets/spring-io.svg?url';
 import devoxx from '../assets/devoxx.png';
 import foojay from '../assets/foojay.png';
-import { profiles, talks } from '../profile';
+import { navigation, profiles, talks } from '../profile';
 
+interface Props {
+  compact: boolean;
+}
+
+const { compact } = Astro.props;
 const photos = [
   { image: stage, alt: 'Mikhail presenting to a room of developers' },
   { image: code, alt: 'Mikhail explaining Java code on stage' },
@@ -17,28 +22,27 @@ const photos = [
   { image: spotlight, alt: 'Mikhail speaking under a spotlight beside the lectern' },
 ];
 ---
-<header class="hero" id="top">
-  <div class="photos" aria-label="Conference photos" role="group" aria-roledescription="carousel">
+<header class:list={['hero', { compact }]} id="top">
+  {!compact && <div class="photos" aria-label="Conference photos" role="group" aria-roledescription="carousel">
     {photos.map(({image, alt}, i) => (
       <Image src={image} alt={alt} widths={[800, 1280, 1720, 2200, 2800]} sizes="(max-width: 700px) 140vw, 110vw" format="webp" quality={84}
         loading="eager" fetchpriority={i === 0 ? 'high' : 'low'}
         aria-hidden={i !== 0} class:list={['photo', 'photo-' + i]} />
     ))}
-  </div>
+  </div>}
   <div class="wrap masthead">
-    <a class="brand" href="#top" aria-label="mipo256 home"><span aria-hidden="true">&gt;_</span>mipo256</a>
+    <a class="brand" href="/" aria-label="mipo256 home"><span aria-hidden="true">&gt;_</span>mipo256</a>
     <nav id="navigation" aria-label="Main">
-      <a href="#talks">Talks</a>
-      <a href="#open-source">Open source</a>
-      <a href="#writing">Writing</a>
-      <a href="#about">About</a>
+      {navigation.map(({ slug, label }) => (
+        <a href={'/' + slug} aria-current={Astro.params.section === slug ? 'page' : undefined}>{label}</a>
+      ))}
     </nav>
     <a class="button outline contact" href="#contact">Get in touch <Icon name="external" size={17}/></a>
     <button id="toggle-nav" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
       <Icon name="menu" size={26}/><Icon name="close" size={26}/>
     </button>
   </div>
-  <div class="wrap hero-main">
+  {!compact && <div class="wrap hero-main">
     <div class="intro">
       <p class="label">Software engineer &amp; speaker</p>
       <h1>Mikhail<br/>Polivakha<span>.</span></h1>
@@ -54,9 +58,9 @@ const photos = [
       <button aria-label="Previous photo"><Icon name="left"/></button>
       <button aria-label="Next photo"><Icon name="right"/></button>
     </div>
-  </div>
+  </div>}
 </header>
-<aside aria-label="Conferences and publications" class="credits">
+{!compact && <aside aria-label="Conferences and publications" class="credits">
   <div class="wrap">
     <span class="mono">Speaking &amp; writing</span>
     <a href={talks[0].source}><img src={spring} alt="Spring I/O" width="300" height="72"/></a>
@@ -64,7 +68,7 @@ const photos = [
     <a href="https://www.baeldung.com/author/polivakhamikhail" class="baeldung">Baeldung</a>
     <a href="https://foojay.io/today/author/mikhail-polivakha/"><Image src={foojay} alt="Foojay.io" width={390}/></a>
   </div>
-</aside>
+</aside>}
 <script>
   const photos = document.querySelectorAll<HTMLImageElement>('.photo');
   const progress = document.querySelector<HTMLElement>('.track')!;
@@ -109,6 +113,7 @@ const photos = [
 </script>
 <style>
   .hero { position: relative; isolation: isolate; background: #090909; display: flex; flex-direction: column; min-height: clamp(680px, 82svh, 960px) }
+  .hero.compact { min-height: 0; border-bottom: 1px solid var(--line); padding-bottom: 26px; z-index: 1 }
   .photos, .photo, .photos::after { position: absolute; inset: 0; width: 100%; height: 100% }
   .photos { overflow: hidden; z-index: -1 }
   .photo { object-fit: cover; object-position: 50% 40%; transition: opacity .65s ease }
@@ -127,7 +132,7 @@ const photos = [
   .brand span { color: var(--accent); font: bold 29px/1 var(--mono); letter-spacing: -.16em; margin: -4px 4px 0 -2px }
   nav { display: flex; gap: clamp(25px, 3vw, 52px); align-items: center; font-weight: 480; font-size: 15px; letter-spacing: -.015em }
   nav a { padding-block: 10px }
-  nav a:hover { color: var(--accent) }
+  nav a:hover, nav a[aria-current] { color: var(--accent) }
   .contact { justify-self: end; font-size: 15px; min-height: 45px; padding: 0 20px; border-color: #ffffff7d }
   #toggle-nav { display: none }
   .hero-main { position: relative; flex: 1; display: flex; align-items: center; padding-block: clamp(66px, 6vw, 120px) clamp(74px, 7vw, 130px) }

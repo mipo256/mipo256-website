@@ -1,58 +1,26 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../../images/OMG_0515.jpg';
-import Icon from './Icon.astro';
 import { profiles } from '../profile';
+const Heading = Astro.params.section ? 'h1' : 'h2';
 ---
-<section class="wrap block" id="about" aria-labelledby="about-heading">
-  <Image src={portrait} loading="eager" fetchpriority="low" widths={[420, 720, 1050]} sizes="(max-width: 760px) 90vw, 36vw" alt="Portrait of Mikhail Polivakha"/>
+<section class="wrap block" aria-labelledby="about-heading">
+  <Image src={portrait} loading="eager" fetchpriority={Astro.params.section ? 'high' : 'low'} widths={[420, 720, 1050]} sizes="(max-width: 760px) 90vw, 36vw" alt="Portrait of Mikhail Polivakha"/>
   <div>
-    <h2 id="about-heading">About me<span>.</span></h2>
+    <Heading id="about-heading">About me<span>.</span></Heading>
     <p>I'm Mikhail, also known as mipo256. I write Java and Kotlin, contribute to Spring Data, and lead Axelix Labs.</p>
     <p>I've spoken at Spring I/O in Barcelona and Devoxx in Antwerp. In my talks, I like to start with a question you might ask during a code review. Why did one repository call send dozens of queries to the database? I follow the code into the framework, then show what we can change in the application.</p>
     <p>For a look at how I work through those questions, you can find my code on <a href={profiles.GitHub}>GitHub</a> and my answers on <a href="https://stackoverflow.com/users/16785907/mipo256">Stack Overflow</a>.</p>
   </div>
 </section>
-<footer id="contact">
-  <div class="wrap">
-    <div class="invite">
-      <div>
-        <h2>Get in touch<span>.</span></h2>
-        <p>Planning a Java or Spring event? I'd love to hear from you.</p>
-      </div>
-      <div class="actions">
-        <a class="button accent" href="mailto:mikhailpolivakha@gmail.com"><Icon name="mail" size={18}/> Email me</a>
-        <a class="button outline" href={profiles.LinkedIn}>LinkedIn <Icon name="external" size={18}/></a>
-        <a class="button outline" href={profiles.X}>X / Twitter <Icon name="external" size={18}/></a>
-      </div>
-    </div>
-    <div class="bottom">
-      <span>© {new Date().getFullYear()} Mikhail Polivakha</span>
-      <a href="#top">Back to top <Icon name="up" size={16}/></a>
-    </div>
-  </div>
-</footer>
 <style>
   section { display: grid; grid-template-columns: 38% 1fr; gap: 9%; align-items: center }
   img { border-radius: 12px }
   p { font-size: clamp(17px,1.4vw,21px); color: var(--muted); line-height: 1.6; letter-spacing: -.018em; margin-top: 1em }
   p a { color: white; text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #ffffff55 }
-  p a:hover,.bottom a:hover { color: var(--accent) }
-  footer { background: #181819; border-top: 1px solid var(--line) }
-  .invite, .bottom { display: flex; justify-content: space-between; align-items: center }
-  .invite { padding: 74px 0; gap: 26px; flex-wrap: wrap }
-  .invite p { font-size: 18px; margin-top: .75em }
-  .bottom { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 30px 0 }
-  .bottom a { display: flex; align-items: center; gap: 6px }
-  @media(max-width: 520px) {
-    .actions { display: grid; width: 100%; grid-template-columns: repeat(2, 1fr) }
-    .accent { grid-column: 1 / -1 }
-  }
+  p a:hover { color: var(--accent) }
   @media(max-width: 760px) {
     section { grid-template-columns: 1fr; gap: 28px }
     img { max-height: 400px; object-fit: cover; object-position: center 22% }
-    .invite { padding: 54px 0 }
-    .invite p { font-size: 16px }
-    .bottom { font-size: 12px }
   }
 </style>

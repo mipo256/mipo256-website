@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import { profiles } from '../profile';
+---
+<footer id="contact">
+  <div class="wrap">
+    <div class="invite">
+      <div>
+        <h2>Get in touch<span>.</span></h2>
+        <p>Planning a Java or Spring event? I'd love to hear from you.</p>
+      </div>
+      <div class="actions">
+        <a class="button accent" href="mailto:mikhailpolivakha@gmail.com"><Icon name="mail" size={18}/> Email me</a>
+        <a class="button outline" href={profiles.LinkedIn}>LinkedIn <Icon name="external" size={18}/></a>
+        <a class="button outline" href={profiles.X}>X / Twitter <Icon name="external" size={18}/></a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© {new Date().getFullYear()} Mikhail Polivakha</span>
+      <a href="#top">Back to top <Icon name="up" size={16}/></a>
+    </div>
+  </div>
+</footer>
+<style>
+  .bottom a:hover { color: var(--accent) }
+  footer { background: #181819; border-top: 1px solid var(--line) }
+  .invite, .bottom { display: flex; justify-content: space-between; align-items: center }
+  .invite { padding: 74px 0; gap: 26px; flex-wrap: wrap }
+  .invite p { color: var(--muted); line-height: 1.6; letter-spacing: -.018em; font-size: 18px; margin-top: .75em }
+  .bottom { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 30px 0 }
+  .bottom a { display: flex; align-items: center; gap: 6px }
+  @media(max-width: 520px) {
+    .actions { display: grid; width: 100%; grid-template-columns: repeat(2, 1fr) }
+    .accent { grid-column: 1 / -1 }
+  }
+  @media(max-width: 760px) {
+    .invite { padding: 54px 0 }
+    .invite p { font-size: 16px }
+    .bottom { font-size: 12px }
+  }
+</style>
