@@ -36,9 +36,12 @@ const person = {
     <link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL + 'favicon.svg'} />
     <title>{title}</title>
     <script is:inline>
-      // Old bookmarks carry a fragment that the server never receives.
+      // Bookmarks can carry a fragment or a cached WordPress redirect to /about/.
       if (location.pathname === '/' && location.hash.slice(1) === 'about') {
         location.replace('/about' + location.search);
+      } else if (location.pathname === '/about/' || location.pathname === '/about') {
+        const hash = location.hash.slice(1) === 'about' ? '' : location.hash;
+        history.replaceState(history.state, '', '/about' + location.search + hash);
       }
     </script>
     <meta name="description" content={bio} />

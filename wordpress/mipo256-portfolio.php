@@ -2,13 +2,11 @@
 /**
  * Plugin Name: Mikhail Polivakha Portfolio
  * Description: Serves the Astro portfolio across the public site, including section pages and the 404 page.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: Mikhail Polivakha
  */
 
 defined( 'ABSPATH' ) || exit;
-
-require_once __DIR__ . '/retire-legacy.php';
 
 const MIPO256_PAGES = array(
 	''            => 'index.html',

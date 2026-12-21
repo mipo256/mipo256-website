@@ -13,7 +13,7 @@ Open [localhost:4321](http://localhost:4321). Run `npm run check` for type check
 
 [Publish Website](.github/workflows/wpcom.yml) builds a small [WordPress plugin](wordpress/mipo256-portfolio.php) around the Astro site. The plugin serves the full homepage and dedicated pages at `/about`, `/talks`, `/open-source` and `/writing`. Old links to `/conferences` and `/articles` redirect to their replacements. Unmatched public pages and old feeds return the portfolio’s 404 page. WordPress still handles admin and login.
 
-On mpolivaha.com, [the one-time migration](wordpress/retire-legacy.php) changes the three original pages and two posts to **Private**. It checks both the ID and slug of each published record and records completion in `mipo256_legacy_retired`. Deactivating the plugin restores theme routing. The old records remain private until an editor republishes them.
+On mpolivaha.com the three original pages and two posts were made **Private** in the [one-time migration](https://github.com/mipo256/mipo256-website/blob/0ca18ab/wordpress/retire-legacy.php). Deactivating the plugin restores theme routing. The old records remain private until an editor republishes them.
 
 1. In GitHub, set the Actions **repository variable** `SITE_URL` to your public origin, including `https://`, for canonical and social preview links. Leave off the plugin path.
 2. Push the workflow and plugin to `master`. In the [WordPress.com Hosting Dashboard](https://wordpress.com/sites), select the target site, open **Deployments**, and authorize the WordPress.com GitHub app for `mipo256/mipo256-website` if needed.
