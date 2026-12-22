@@ -1,21 +1,17 @@
 ---
 import '../styles/global.css';
 import Hero from '../components/Hero.astro';
-import Footer from '../components/Footer.astro';
+import Talks from '../components/Talks.astro';
+import Projects from '../components/Projects.astro';
+import Writing from '../components/Writing.astro';
+import About from '../components/About.astro';
 import { getImage } from 'astro:assets';
 import stage from '../../images/0557.jpeg';
 import { bio, profiles } from '../profile';
 
 const preview = await getImage({src: stage, width: 1200, height: 630, format: "jpg", fit: "cover"});
 const shareImage = Astro.site ? new URL(preview.src, Astro.site).href : preview.src;
-interface Props {
-  page?: string;
-  missing?: boolean;
-}
-
-const { page, missing } = Astro.props;
-const canonical = Astro.site && !missing ? new URL('/' + (Astro.params.section ?? ''), Astro.site) : undefined;
-const title = page ? `${page} — Mikhail Polivakha` : 'Mikhail Polivakha — Java & Spring Boot Speaker';
+const title = 'Mikhail Polivakha — Java & Spring Boot Speaker';
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -35,34 +31,26 @@ const person = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL + 'favicon.svg'} />
     <title>{title}</title>
-    <script is:inline>
-      // Bookmarks can carry a fragment or a cached WordPress redirect to /about/.
-      if (location.pathname === '/' && location.hash.slice(1) === 'about') {
-        location.replace('/about' + location.search);
-      } else if (location.pathname === '/about/' || location.pathname === '/about') {
-        const hash = location.hash.slice(1) === 'about' ? '' : location.hash;
-        history.replaceState(history.state, '', '/about' + location.search + hash);
-      }
-    </script>
     <meta name="description" content={bio} />
     <meta name="theme-color" content="#101011" />
+    {Astro.site && <meta property="og:url" content={Astro.site} />}
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={bio} />
     <meta property="og:image" content={shareImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@mpolivaha" />
-    {canonical && <link rel="canonical" href={canonical} />}
-    {canonical && <meta property="og:url" content={canonical} />}
-    {missing && <meta name="robots" content="noindex" />}
+    {Astro.site && <link rel="canonical" href={Astro.site} />}
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
-    <a class="skip sr-only" href="#main">Skip to content</a>
-    <Hero compact={!!page} />
-    <main id="main">
-      <slot />
+    <a class="skip sr-only" href="#talks">Skip to talks</a>
+    <Hero />
+    <main>
+      <Talks />
+      <Projects />
+      <Writing />
     </main>
-    <Footer />
+    <About />
   </body>
 </html>

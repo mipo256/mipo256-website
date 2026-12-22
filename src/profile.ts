@@ -35,10 +35,3 @@ export const talks = [
     source: 'https://luma.com/ujtlzgu2',
   },
 ];
-
-export const navigation = [
-  { slug: 'talks', label: 'Talks' },
-  { slug: 'open-source', label: 'Open source' },
-  { slug: 'writing', label: 'Writing' },
-  { slug: 'about', label: 'About' },
-];

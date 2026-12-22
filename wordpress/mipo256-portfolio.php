@@ -1,20 +1,12 @@
 <?php
 /**
  * Plugin Name: Mikhail Polivakha Portfolio
- * Description: Serves the Astro portfolio across the public site, including section pages and the 404 page.
- * Version: 2.0.1
+ * Description: Serves the single-page Astro portfolio with in-page navigation.
+ * Version: 2.1.0
  * Author: Mikhail Polivakha
  */
 
 defined( 'ABSPATH' ) || exit;
-
-const MIPO256_PAGES = array(
-	''            => 'index.html',
-	'about'       => 'about/index.html',
-	'talks'       => 'talks/index.html',
-	'open-source' => 'open-source/index.html',
-	'writing'     => 'writing/index.html',
-);
 
 // Handle sitemap requests before Jetpack or WordPress can list the previous site.
 add_action(
@@ -28,9 +20,7 @@ add_action(
 		header( 'Content-Type: application/xml; charset=UTF-8' );
 		echo '<?xml version="1.0" encoding="UTF-8"?>';
 		echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-		foreach ( MIPO256_PAGES as $slug => $file ) {
-			echo '<url><loc>' . esc_xml( home_url( '/' . $slug ) ) . '</loc></url>';
-		}
+		echo '<url><loc>' . esc_xml( home_url( '/' ) ) . '</loc></url>';
 		echo '</urlset>';
 		exit;
 	},
@@ -47,23 +37,35 @@ add_action(
 			return;
 		}
 
+		// Send bookmarks for retired pages to the matching homepage anchors.
 		$path = trim( $wp->request, '/' );
-		$redirects = array(
-			'articles'    => '/writing',
-			'conferences' => '/talks',
+		$bookmarks = array(
+			'about'       => 'about',
+			'talks'       => 'talks',
+			'open-source' => 'open-source',
+			'writing'     => 'writing',
+			'articles'    => 'writing',
+			'conferences' => 'talks',
 		);
-		if ( isset( $redirects[ $path ] ) ) {
-			wp_safe_redirect( home_url( $redirects[ $path ] ), 301 );
+		if ( isset( $bookmarks[ $path ] ) ) {
+			wp_safe_redirect( home_url( '/' ) . '#' . $bookmarks[ $path ], 301 );
 			exit;
 		}
 
-		$found = isset( MIPO256_PAGES[ $path ] ) && ! is_feed() && ! is_search();
-		$file  = __DIR__ . '/' . ( $found ? MIPO256_PAGES[ $path ] : '404.html' );
+		if ( '' !== $path || is_feed() || is_search() ) {
+			wp_die(
+				'Page not found. <a href="' . esc_url( home_url( '/' ) ) . '">Back to homepage</a>',
+				'Page not found',
+				array( 'response' => 404 )
+			);
+		}
+
+		$file = __DIR__ . '/index.html';
 		if ( ! is_readable( $file ) ) {
 			wp_die( 'Portfolio temporarily unavailable.', '', array( 'response' => 503 ) );
 		}
 
-		status_header( $found ? 200 : 404 );
+		status_header( 200 );
 		header( 'Content-Type: text/html; charset=UTF-8' );
 		readfile( $file );
 		exit;

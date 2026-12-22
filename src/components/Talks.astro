@@ -4,10 +4,9 @@ import spring from '../assets/spring-io.svg?url';
 import devoxx from '../assets/devoxx.png';
 import Icon from './Icon.astro';
 import { talks } from '../profile';
-const Heading = Astro.params.section ? 'h1' : 'h2';
 ---
 <section class="wrap block" id="talks" aria-labelledby="speaking-heading">
-  <Heading id="speaking-heading">Selected talks<span>.</span></Heading>
+  <h2 id="speaking-heading">Selected talks<span>.</span></h2>
   <div class="recordings">
     {talks.map((talk, i) => (
       <a class="recording" href={'https://www.youtube.com/watch?v=' + talk.id} data-video={i} data-source={talk.source}>

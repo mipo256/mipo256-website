@@ -29,9 +29,10 @@ jobs:
         run: |
           php -l build/wpcom/mipo256-portfolio.php
           test -s build/wpcom/index.html
-          test -s build/wpcom/404.html
+          test "$(find build/wpcom -name '*.html' | wc -l)" -eq 1
           for section in about talks open-source writing; do
-            test -s "build/wpcom/$section/index.html"
+            grep -Fq "href=\"#$section\"" build/wpcom/index.html
+            grep -Fq "id=\"$section\"" build/wpcom/index.html
           done
           test -d build/wpcom/_astro
       - name: Upload the artifact

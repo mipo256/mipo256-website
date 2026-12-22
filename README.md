@@ -11,7 +11,7 @@ Open [localhost:4321](http://localhost:4321). Run `npm run check` for type check
 
 ## WordPress.com deployment
 
-[Publish Website](.github/workflows/wpcom.yml) builds a small [WordPress plugin](wordpress/mipo256-portfolio.php) around the Astro site. The plugin serves the full homepage and dedicated pages at `/about`, `/talks`, `/open-source` and `/writing`. Old links to `/conferences` and `/articles` redirect to their replacements. Unmatched public pages and old feeds return the portfolio’s 404 page. WordPress still handles admin and login.
+[Publish Website](.github/workflows/wpcom.yml) builds a small [WordPress plugin](wordpress/mipo256-portfolio.php) around the Astro site. The homepage is the only portfolio page. Navigation scrolls to `#talks`, `#open-source`, `#writing`, `#about` and `#contact`. Bookmarks for retired section pages redirect to the corresponding homepage anchors. Unmatched public URLs and old feeds return 404. WordPress still handles admin and login.
 
 On mpolivaha.com the three original pages and two posts were made **Private** in the [one-time migration](https://github.com/mipo256/mipo256-website/blob/0ca18ab/wordpress/retire-legacy.php). Deactivating the plugin restores theme routing. The old records remain private until an editor republishes them.
 
@@ -22,7 +22,7 @@ On mpolivaha.com the three original pages and two posts were made **Private** in
 
 With **Automatic** deployments enabled, a push to `master` starts the workflow. WordPress.com takes the artifact named `wpcom` and copies its contents to the configured destination. GitHub's **Run workflow** button can test the build, but does not publish to WordPress.com.
 
-Run `npm run build:wpcom` locally to inspect `build/wpcom/`. The artifact contains the plugin PHP files, HTML pages, favicon and compiled assets. Keep the generated folder out of Git.
+Run `npm run build:wpcom` locally to inspect `build/wpcom/`. The artifact contains the plugin PHP file, homepage, favicon and compiled assets. Keep the generated folder out of Git.
 
 See the [WordPress.com deployment guide](https://wordpress.com/support/github-deployments/) and [workflow recipes](https://wordpress.com/support/github-deployments/workflow-recipes/).
 
